@@ -3,8 +3,8 @@
   "name": "claude-token-bar",
   "description": "Live token usage progress bar for Claude Code — shows context window, 5h/7d rate limits, reset timers, and session cost in the status line.",
   "owner": {
-    "name": "sushil-Sharma-keuro",
-    "url": "https://github.com/sushil-Sharma-keuro"
+    "name": "sushiluideveloper-dev",
+    "url": "https://github.com/sushiluideveloper-dev"
   },
   "plugins": [
     {

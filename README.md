@@ -26,7 +26,7 @@ Colors: green → yellow (>60%) → red (>80%)
   "claude-token-bar": {
     "source": {
       "source": "github",
-      "repo": "sushil-Sharma-keuro/claude-token-bar"
+      "repo": "sushiluideveloper-dev/claude-token-bar"
     }
   }
 }
