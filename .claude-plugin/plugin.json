@@ -1,0 +1,26 @@
+{
+  "name": "claude-token-bar",
+  "description": "Live token usage progress bar in Claude Code status line. Shows context window fill, 5-hour and 7-day rate limits with reset timers, and session cost.",
+  "author": {
+    "name": "sushil-Sharma-keuro",
+    "url": "https://github.com/sushil-Sharma-keuro"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/token-bar.sh\"",
+    "padding": 0
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/token-log.sh\"",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-token-bar",
+  "description": "Live token usage progress bar for Claude Code — shows context window, 5h/7d rate limits, reset timers, and session cost in the status line.",
+  "owner": {
+    "name": "sushil-Sharma-keuro",
+    "url": "https://github.com/sushil-Sharma-keuro"
+  },
+  "plugins": [
+    {
+      "name": "claude-token-bar",
+      "description": "Token usage bars in Claude Code status line: context window, rate limits, reset timers, cost.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
