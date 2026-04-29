@@ -19,26 +19,51 @@ Colors: green → yellow (>60%) → red (>80%)
 
 ## Install
 
-### 1. Add marketplace to `~/.claude/settings.json`
+### 1. Enable status line in `~/.claude/settings.json`
+
+**Required — bar won't show without this.**
 
 ```json
-"extraKnownMarketplaces": {
-  "claude-token-bar": {
-    "source": {
-      "source": "github",
-      "repo": "sushiluideveloper-dev/claude-token-bar"
+{
+  "statusLine": true
+}
+```
+
+> Or run `/statusline` inside Claude Code to toggle it on.
+
+### 2. Add marketplace to `~/.claude/settings.json`
+
+Add inside the same JSON object:
+
+```json
+{
+  "statusLine": true,
+  "extraKnownMarketplaces": {
+    "claude-token-bar": {
+      "source": {
+        "source": "github",
+        "repo": "sushiluideveloper-dev/claude-token-bar"
+      }
     }
   }
 }
 ```
 
-### 2. Install the plugin
+### 3. Install the plugin
 
 Open Claude Code → `/plugins` → find `claude-token-bar` → install.
 
-### 3. Done
+### 4. Restart Claude Code
 
-Status bar appears at the bottom of every Claude Code session.
+Bar appears at the bottom of every session.
+
+## Troubleshooting
+
+**Bar not showing?**
+
+1. Confirm `"statusLine": true` is in `~/.claude/settings.json`
+2. Confirm `jq` is installed — run `jq --version` in terminal
+3. Restart Claude Code after installing
 
 ## Requirements
 
