@@ -25,7 +25,7 @@ Colors: green → yellow (>60%) → red (>80%)
 
 > **This is required. The bar lives in the status line. If status line is off, nothing shows.**
 
-**Option A — via command (easiest)**
+**Option A — via command (easiest, works on all platforms)**
 
 Open Claude Code and run:
 ```
@@ -35,20 +35,17 @@ Find `Status line` → toggle it **on** → save.
 
 **Option B — edit settings.json directly**
 
-Open `~/.claude/settings.json` (create it if it doesn't exist) and add:
+<details>
+<summary>macOS / Linux</summary>
 
-```json
-{
-  "statusLine": true
-}
-```
+Settings file location: `~/.claude/settings.json`
 
-To open the file quickly:
+Open or create it:
 ```bash
-# macOS / Linux
+# Open in default editor
 open ~/.claude/settings.json
 
-# or edit in your terminal
+# Or edit in terminal
 nano ~/.claude/settings.json
 ```
 
@@ -57,11 +54,42 @@ If the file doesn't exist yet:
 echo '{ "statusLine": true }' > ~/.claude/settings.json
 ```
 
+</details>
+
+<details>
+<summary>Windows</summary>
+
+Settings file location: `%USERPROFILE%\.claude\settings.json`
+
+Which is usually: `C:\Users\YourName\.claude\settings.json`
+
+Open or create it:
+```powershell
+# Open in Notepad
+notepad $env:USERPROFILE\.claude\settings.json
+```
+
+If the file doesn't exist yet, run this in PowerShell:
+```powershell
+$path = "$env:USERPROFILE\.claude"
+if (!(Test-Path $path)) { New-Item -ItemType Directory -Path $path }
+Set-Content "$path\settings.json" '{ "statusLine": true }'
+```
+
+</details>
+
+Add this to the file:
+```json
+{
+  "statusLine": true
+}
+```
+
 ---
 
 ### Step 2 — Add the marketplace
 
-Add `extraKnownMarketplaces` to the **same** `~/.claude/settings.json` file:
+Add `extraKnownMarketplaces` to the **same** settings file:
 
 ```json
 {
@@ -99,14 +127,21 @@ Fully quit and reopen. Bar appears at the bottom of every session.
 
 | Check | Fix |
 |---|---|
-| Status line enabled? | Add `"statusLine": true` to `~/.claude/settings.json` |
-| `jq` installed? | Run `jq --version` — if missing, run `brew install jq` |
+| Status line enabled? | Add `"statusLine": true` to settings.json (see Step 1) |
+| `jq` installed? | Run `jq --version` — see install instructions below |
 | Restarted Claude Code? | Fully quit and reopen after installing |
-| Settings file valid JSON? | Run `cat ~/.claude/settings.json \| jq .` — fix any errors shown |
+| Settings file valid JSON? | macOS/Linux: `cat ~/.claude/settings.json \| jq .` — Windows: paste content into [jsonlint.com](https://jsonlint.com) |
 
 ---
 
 ## Requirements
 
 - Claude Code 2.x+
-- `jq` — install with `brew install jq` (macOS) or `sudo apt install jq` (Linux)
+- `jq` must be installed:
+
+| Platform | Install command |
+|---|---|
+| macOS | `brew install jq` |
+| Linux (apt) | `sudo apt install jq` |
+| Linux (yum) | `sudo yum install jq` |
+| Windows | `winget install jqlang.jq` or `choco install jq` or download from [jqlang.github.io/jq](https://jqlang.github.io/jq/download/) |
