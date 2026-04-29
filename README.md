@@ -17,11 +17,25 @@ ctx [███░░░░░░░] 32% 64k/200k  │  5h [█░░░░░�
 
 Colors: green → yellow (>60%) → red (>80%)
 
+---
+
 ## Install
 
-### 1. Enable status line in `~/.claude/settings.json`
+### Step 1 — Enable the Claude Code status line
 
-**Required — bar won't show without this.**
+> **This is required. The bar lives in the status line. If status line is off, nothing shows.**
+
+**Option A — via command (easiest)**
+
+Open Claude Code and run:
+```
+/config
+```
+Find `Status line` → toggle it **on** → save.
+
+**Option B — edit settings.json directly**
+
+Open `~/.claude/settings.json` (create it if it doesn't exist) and add:
 
 ```json
 {
@@ -29,11 +43,25 @@ Colors: green → yellow (>60%) → red (>80%)
 }
 ```
 
-> Or run `/statusline` inside Claude Code to toggle it on.
+To open the file quickly:
+```bash
+# macOS / Linux
+open ~/.claude/settings.json
 
-### 2. Add marketplace to `~/.claude/settings.json`
+# or edit in your terminal
+nano ~/.claude/settings.json
+```
 
-Add inside the same JSON object:
+If the file doesn't exist yet:
+```bash
+echo '{ "statusLine": true }' > ~/.claude/settings.json
+```
+
+---
+
+### Step 2 — Add the marketplace
+
+Add `extraKnownMarketplaces` to the **same** `~/.claude/settings.json` file:
 
 ```json
 {
@@ -49,23 +77,36 @@ Add inside the same JSON object:
 }
 ```
 
-### 3. Install the plugin
+> If `settings.json` already has other content, add the keys inside the existing `{}` — don't create a second file.
 
-Open Claude Code → `/plugins` → find `claude-token-bar` → install.
+---
 
-### 4. Restart Claude Code
+### Step 3 — Install the plugin
 
-Bar appears at the bottom of every session.
+Open Claude Code → type `/plugins` → find `claude-token-bar` → click **Install**.
+
+---
+
+### Step 4 — Restart Claude Code
+
+Fully quit and reopen. Bar appears at the bottom of every session.
+
+---
 
 ## Troubleshooting
 
-**Bar not showing?**
+**Bar not showing after install?**
 
-1. Confirm `"statusLine": true` is in `~/.claude/settings.json`
-2. Confirm `jq` is installed — run `jq --version` in terminal
-3. Restart Claude Code after installing
+| Check | Fix |
+|---|---|
+| Status line enabled? | Add `"statusLine": true` to `~/.claude/settings.json` |
+| `jq` installed? | Run `jq --version` — if missing, run `brew install jq` |
+| Restarted Claude Code? | Fully quit and reopen after installing |
+| Settings file valid JSON? | Run `cat ~/.claude/settings.json \| jq .` — fix any errors shown |
+
+---
 
 ## Requirements
 
-- `jq` must be installed (`brew install jq`)
 - Claude Code 2.x+
+- `jq` — install with `brew install jq` (macOS) or `sudo apt install jq` (Linux)
